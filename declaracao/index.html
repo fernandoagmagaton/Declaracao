@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" 
+        content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Para Érica Oliveira 💖</title>
+  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script&display=swap" rel="stylesheet" />
+  <style>
+    body {
+      background: linear-gradient(-45deg, #a744e9, #f387cf, #f045a8, #a532b4);
+      background-size: 400% 400%;
+      animation: pulsar 10s ease infinite;
+      font-family: 'Dancing Script', cursive;
+      text-align: center;
+      color: white;
+      margin: 0;
+      padding: 0;
+      overflow-x: hidden;
+      transition: background 1.5s ease;
+    }
+
+    @keyframes pulsar {
+      0%, 100% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+    }
+
+    p {
+      font-size: 2rem;
+      margin-top: 20vh;
+      padding: 0 10px;
+    }
+
+    button {
+      background-color: #fff;
+      border: none;
+      border-radius: 12px;
+      width: 160px;
+      height: 50px;
+      margin: 15px;
+      font-size: 1.5rem;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      font-family: 'Dancing Script', cursive;
+      z-index: 10;
+      position: relative;
+    }
+
+    button:hover {
+      transform: scale(1.1);
+      background-color: #ffe4ec;
+    }
+
+    img {
+      width: 180px;
+      margin-top: 20px;
+    }
+
+    @media (max-width: 600px) {
+      p { font-size: 1.7rem; margin-top: 25vh; }
+      button { width: 70%; height: 48px; font-size: 1.3rem; }
+      img { width: 150px; }
+    }
+
+    .heart {
+      position: fixed;
+      color: #ff4e50;
+      animation: subir 4s linear infinite;
+      opacity: 0.8;
+      z-index: 0;
+    }
+
+    @keyframes subir {
+      from { transform: translateY(0); opacity: 1; }
+      to { transform: translateY(-800px); opacity: 0; }
+    }
+
+    .petal {
+      position: fixed;
+      top: -20px;
+      color: #ffd6e0;
+      animation: cair 6s linear forwards;
+      opacity: 0.9;
+      z-index: 0;
+    }
+
+    @keyframes cair {
+      from { transform: translateY(0) rotate(0deg); }
+      to { transform: translateY(100vh) rotate(360deg); opacity: 0; }
+    }
+
+    .typing {
+      border-right: 3px solid rgba(255, 255, 255, 0.75);
+      white-space: nowrap;
+      overflow: hidden;
+      width: 0;
+      display: inline-block;
+      animation: typing 3s steps(40, end) forwards, blink 0.75s step-end infinite;
+    }
+
+    @keyframes typing { from { width: 0; } to { width: 100%; } }
+
+    @keyframes blink {
+      from, to { border-color: transparent; }
+      50% { border-color: rgba(255, 255, 255, 0.75); }
+    }
+
+    #mensagem {
+      display: none;
+      font-size: 1.8rem;
+      line-height: 1.6em;
+      margin-top: 80px;
+      opacity: 0;
+      padding: 0 15px;
+      transition: opacity 2s ease-in-out;
+    }
+
+    #transicao {
+      display: none;
+      opacity: 0;
+      transition: opacity 1.5s ease;
+    }
+
+    #transicao.show { opacity: 1; }
+  </style>
+</head>
+<body>
+  <!-- substitua o link abaixo -->
+  <audio id="musica" src="https://files.catbox.moe/zmw7zu.mp3" loop></audio>
+
+  <div id="tela1">
+    <p id="pergunta" class="typing">Você aceita ser minha princesa para sempre? 💖</p>
+    <br>
+    <button id="sim">SIM💖</button>
+    <button id="nao">NÃO💔</button>
+    <br>
+    <img src="https://media.giphy.com/media/fxsqQYMIMEefc/giphy.gif" alt="Coração" />
+  </div>
+
+  <div id="transicao"><p id="textoTransicao"></p></div>
+  <div id="mensagem"></div>
+
+  <script>
+    document.addEventListener('gesturestart', e => e.preventDefault());
+    const musica = document.getElementById("musica");
+
+    window.addEventListener("load", () => {
+      if (localStorage.getItem("tocandoMusica") === "sim") {
+        musica.play().catch(() => {});
+      }
+    });
+
+    const btnNao = document.getElementById("nao");
+    btnNao.addEventListener("mouseover", moverBtn);
+    btnNao.addEventListener("click", moverBtn);
+    function moverBtn() {
+      const btn = btnNao;
+      btn.style.position = "absolute";
+      btn.style.left = Math.random() * (window.innerWidth - 100) + "px";
+      btn.style.top = Math.random() * (window.innerHeight - 50) + "px";
+    }
+
+    const btnSim = document.getElementById("sim");
+    btnSim.addEventListener("click", function () {
+      musica.play().then(() => localStorage.setItem("tocandoMusica", "sim")).catch(() => {});
+      alert("Sabia que você diria SIM! 💕 Por isso gosto cada vez mais de você!");
+      confete();
+      petalas();
+      document.getElementById("tela1").style.display = "none";
+      iniciarTransicao();
+    });
+
+    const frases = [
+      "Desde o momento em que me aproximei, tudo ganhou sentido 🌷",
+      "O seu sorriso ilumina até meus dias nublados ☀️",
+      "Nos seus olhos encontro o brilho da paz e do amor 💞",
+      "Prometo cuidar de você, rir contigo e te amar cada dia mais 💕",
+      "Você é o meu destino, o meu sonho, e espero que um dia seja o meu para sempre 💍✨"
+    ];
+
+    let index = 0;
+    function iniciarTransicao() {
+      const transicao = document.getElementById("transicao");
+      const texto = document.getElementById("textoTransicao");
+      transicao.style.display = "block";
+      mostrarFrase(frases[index]);
+
+      function mostrarFrase(frase) {
+        texto.innerHTML = "";
+        let i = 0;
+        transicao.classList.add("show");
+        const intervalo = setInterval(() => {
+          texto.textContent += frase[i];
+          i++;
+          if (i >= frase.length) {
+            clearInterval(intervalo);
+            setTimeout(() => {
+              transicao.classList.remove("show");
+              index++;
+              if (index < frases.length) setTimeout(() => mostrarFrase(frases[index]), 1500);
+              else setTimeout(mostrarMensagemFinal, 2000);
+            }, 2500);
+          }
+        }, 80);
+      }
+    }
+
+    function mostrarMensagemFinal() {
+      document.body.style.background = "linear-gradient(45deg, #ff758c, #ff7eb3)";
+      const msg = document.getElementById("mensagem");
+      msg.style.display = "block";
+      setTimeout(() => msg.style.opacity = "1", 100);
+      msg.innerHTML = `
+         💖 Eu gosto muito de você 💖<br><br>
+        Cada dia que se passa, eu vejo que você é o meu para sempre, meu lar. 🥰<br><br>
+        Obrigado por existir e me fazer cada dia mais feliz. 🌹<br><br>
+        <em>Com você, descobri que nem sempre tudo se aparece da maneira mais fácil.</em><br>
+        <strong>Agodia a gente chera começa o nosso ínicio, e espero que um gue no "nosso para sempre"! 💍✨</strong><br><br>
+        <img src="https://i.pinimg.com/originals/bf/da/3d/bfda3debe392c8f5e309e3ce3c3cda4e.gif" 
+             alt="Nosso amor" style="width:200px;border-radius:20px;margin-top:20px;"><br><br>
+        <button id="rever">Quero ver de novo 💕</button>
+      `;
+      setInterval(() => {
+        const heart = document.createElement("div");
+        heart.classList.add("heart");
+        heart.innerHTML = "💖";
+        heart.style.left = Math.random() * 100 + "vw";
+        heart.style.fontSize = Math.random() * 20 + 20 + "px";
+        document.body.appendChild(heart);
+        setTimeout(() => heart.remove(), 4000);
+      }, 250);
+      document.getElementById("rever").addEventListener("click", () => {
+        localStorage.removeItem("tocandoMusica");
+        location.reload();
+      });
+      setTimeout(() => {
+        if (!document.hidden) window.location.href = "https://www.youtube.com/watch?v=_wSCcZv4FDs";
+      }, 10000);
+    }
+
+    function confete() {
+      for (let i = 0; i < 100; i++) {
+        const heart = document.createElement("div");
+        heart.classList.add("heart");
+        heart.style.left = Math.random() * 100 + "vw";
+        heart.style.top = Math.random() * 100 + "vh";
+        heart.style.fontSize = Math.random() * 30 + 20 + "px";
+        heart.innerText = "💖";
+        document.body.appendChild(heart);
+        setTimeout(() => heart.remove(), 3000);
+      }
+    }
+
+    function petalas() {
+      setInterval(() => {
+        const flor = document.createElement("div");
+        flor.innerHTML = "🌸";
+        flor.classList.add("petal");
+        flor.style.left = Math.random() * 100 + "vw";
+        flor.style.fontSize = Math.random() * 20 + 20 + "px";
+        document.body.appendChild(flor);
+        setTimeout(() => flor.remove(), 6000);
+      }, 500);
+    }
+  </script>
+</body>
+</html>
